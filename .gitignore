@@ -1,0 +1,10 @@
+# Copyrighted ASD-STE100 source specification and derived dictionary
+ASD-STE100_ISSUE9.pdf
+data/ste-dict.json
+
+# Python bytecode, virtual environments, and build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/

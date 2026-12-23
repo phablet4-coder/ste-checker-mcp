@@ -1,0 +1,24 @@
+<div class="card card-md">
+<div class="card-body">
+<h1 class="h2 text-center mb-4">Sign in to your account</h1>
+<div class="alert alert-info" role="note"><div>After you sign in, access goes to <strong>$destination</strong>. If you did not start this from your own app, close this page.</div></div>
+$error
+<form method="post" action="/login" autocomplete="on">
+<input type="hidden" name="rid" value="$rid">
+<div class="mb-3">
+<label class="form-label" for="email">Email address</label>
+<input type="email" class="form-control" id="email" name="email" autocomplete="username" required autofocus>
+</div>
+<div class="mb-3">
+<label class="form-label" for="password">Password</label>
+<input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required>
+</div>
+<div class="mb-3">
+<label class="form-label" for="confirm">Password again <span class="form-label-description">First sign-in only</span></label>
+<input type="password" class="form-control" id="confirm" name="confirm" autocomplete="new-password">
+<small class="form-hint">On your first sign-in, choose a password of $minimum characters or more and type it two times.</small>
+</div>
+<div class="form-footer"><button type="submit" class="btn btn-primary w-100">Sign in</button></div>
+</form>
+</div>
+</div>

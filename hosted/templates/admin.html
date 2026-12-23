@@ -1,0 +1,26 @@
+$messages
+<div class="card mb-3">
+<div class="card-header"><h1 class="card-title">Add a person</h1></div>
+<div class="card-body">
+<form method="post" action="/admin/people" class="row g-2">
+<input type="hidden" name="csrf" value="$csrf">
+<div class="col"><label class="visually-hidden" for="email">Email address</label>
+<input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required></div>
+<div class="col-auto"><button class="btn btn-primary" name="action" value="add">Add</button></div>
+</form>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header"><h2 class="card-title">People who may sign in</h2></div>
+<div class="table-responsive">
+<table class="table table-vcenter card-table">
+<thead><tr><th>Email</th><th>Status</th><th>Last sign-in</th><th></th></tr></thead>
+<tbody>$rows</tbody>
+</table>
+</div>
+</div>
+<form method="post" action="/admin/logout" class="text-center">
+<input type="hidden" name="csrf" value="$csrf">
+<span class="text-secondary">Signed in as $admin.</span>
+<button class="btn btn-link">Sign out</button>
+</form>

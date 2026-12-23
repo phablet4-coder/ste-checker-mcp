@@ -1,0 +1,67 @@
+# Domain-specific technical nouns and verbs allowed by ASD-STE100 Issue 9.
+# The validator skips exact case-insensitive matches in these lists.
+
+technical_nouns:
+  - OPPM
+  - PowerShell
+  - Nginx
+  - Ubuntu
+  - Oracle Linux
+  - PostgreSQL
+  - SQLite
+  - Intune
+  - Entra ID
+  - Gitea
+  - GitHub
+  - GitLab
+  - Ansible
+  - Semaphore
+  - Tailscale
+  - Tauri
+  - Rust
+  - React
+  - TypeScript
+  - Vite
+  - Docker
+  - MCP
+  - Ollama
+  - LM Studio
+  - SCQA
+  - FMEA
+  - SLA
+  - SOP
+  - API
+  - CLI
+  - DNS
+  - VPN
+  - SAML
+  - Okta
+  - CSV
+  - JSON
+  - YAML
+  - PDF
+  - HTML
+  - Markdown
+  - service
+  - application
+  - list
+  - backup
+  - key
+
+technical_verbs:
+  - deploy
+  - commit
+  - push
+  - pull
+  - merge
+  - lint
+  - parse
+  - compile
+  - build
+  - run
+  - restart
+  - configure
+  - authenticate
+  - sync
+  - query
+  - export

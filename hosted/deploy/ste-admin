@@ -1,0 +1,10 @@
+#!/bin/sh
+# Administer the hosted STE server. Example: sudo ste-admin allow person@example.com
+set -eu
+# The settings file is data, not a script, so only the needed values are read.
+for name in STE_PUBLIC_URL STE_DB STE_ALLOWLIST; do
+    value=$(sed -n "s/^$name=//p" /etc/asd-ste100/env)
+    export "$name=$value"
+done
+export STE_RUN_AS=ste100
+exec /opt/asd-ste100/current/venv/bin/python /opt/asd-ste100/current/hosted/manage.py "$@"

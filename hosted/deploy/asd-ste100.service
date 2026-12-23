@@ -1,0 +1,32 @@
+[Unit]
+Description=ASD-STE100 hosted MCP server
+After=network.target
+
+[Service]
+User=ste100
+Group=ste100
+EnvironmentFile=/etc/asd-ste100/env
+ExecStart=/opt/asd-ste100/current/venv/bin/python /opt/asd-ste100/current/hosted/server.py
+Restart=on-failure
+RestartSec=3
+StateDirectory=asd-ste100
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
