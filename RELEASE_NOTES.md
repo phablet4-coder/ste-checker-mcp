@@ -6,7 +6,7 @@
 - A command-line checker. Only `Python` is necessary.
 - A local `MCP` server and an installation script for it.
 - A hosted `MCP` server with sign-in for only the email addresses on a list.
-- The server address is `https://stilus.adalta.app/mcp`.
+- The server address is `https://ste.example.com/mcp`.
 - An `/admin` page with a password and a one-time code.
 
 ## Known Limits

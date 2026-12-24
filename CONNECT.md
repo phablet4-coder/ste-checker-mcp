@@ -2,7 +2,9 @@
 
 This manual is for developers and writers who use the hosted checker from their own applications.
 
-Server address: `https://stilus.adalta.app/mcp`
+Server address: `https://ste.example.com/mcp`
+
+This address is an example. Get the address of your server from the administrator.
 
 Only persons on the list of the administrator can sign in to this server.
 
@@ -24,7 +26,7 @@ For a `Team` or `Enterprise` plan, the organization owner adds the connector fir
 For `Claude Code`, do this step on each computer. Then type `/mcp` to sign in.
 
 ```bash
-claude mcp add --transport http --scope user ste-hosted https://stilus.adalta.app/mcp
+claude mcp add --transport http --scope user ste-hosted https://ste.example.com/mcp
 ```
 
 ## 3. `ChatGPT`

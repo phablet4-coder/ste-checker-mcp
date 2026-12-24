@@ -33,7 +33,7 @@ sudo bash hosted/deploy/deploy.sh install
 sudo bash hosted/deploy/deploy.sh verify
 ```
 
-Put `STE_HOST=stilus.adalta.app` after `sudo` in each of these commands. Use the name of your server.
+Put `STE_HOST=ste.example.com` after `sudo` in each of these commands. Use the name of your server.
 
 To go back to the previous release, run `deploy.sh rollback`.
 
@@ -49,7 +49,7 @@ Type the key in your authenticator application. The key has letters and the digi
 
 ## 4. Users
 
-Use `https://stilus.adalta.app/admin` to add or remove a person, or to remove a password.
+Use `https://ste.example.com/admin` to add or remove a person, or to remove a password.
 
 ## 5. `Gemini` Client Credentials
 
