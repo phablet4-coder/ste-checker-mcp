@@ -4,6 +4,16 @@ A writing checker for Simplified Technical English, with a command line and an `
 
 This project has no connection with `ASD`. Read [NOTICE.md](./NOTICE.md).
 
+## Screenshots
+
+The command line finds errors in a sample text:
+
+![Terminal with a sample text and a report of 11 errors](docs/screenshots/01-command-line.png)
+
+The corrected text has no errors:
+
+![Terminal with the corrected text and a PASS result](docs/screenshots/03-after-correction.png)
+
 ## Start
 
 1. Get `ASD-STE100` Issue 9 from https://www.asd-ste100.org/.
