@@ -83,5 +83,5 @@ Add words to `project-terms.yaml`. Then build and install again.
 
 ## 8. Limits
 
-- The server does not make backups.
+- The installation does not set up backups. Read [BACKUP.md](./BACKUP.md).
 - The server does not make sure that a person owns an email address.

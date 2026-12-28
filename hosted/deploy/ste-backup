@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Encrypted backup of the hosted STE server. Run as root.
+#   ste-backup backup            make one encrypted archive
+#   ste-backup scrub DB_FILE     after a restore: drop all sessions and tokens
+set -euo pipefail
+umask 077
+
+STATE=${STE_STATE:-/var/lib/asd-ste100}
+ETC=${STE_ETC:-/etc/asd-ste100}
+OUT=${STE_BACKUP_DIR:-/var/backups/asd-ste100}
+KEY=${STE_BACKUP_KEY:-$ETC/backup-public.asc}
+KEEP_DAYS=${STE_KEEP_DAYS:-14}
+
+backup() {
+    [ -s "$KEY" ] || { echo "FAIL: no public key at $KEY" >&2; exit 1; }
+    work=$(mktemp -d)
+    trap 'rm -rf "$work"' EXIT
+    # SQLite's backup API gives a consistent copy while the service runs.
+    python3 -I - "$STATE/ste.sqlite" "$work/ste.sqlite" <<'PY'
+import sqlite3, sys
+from pathlib import Path
+src = sqlite3.connect(Path(sys.argv[1]).resolve().as_uri() + "?mode=rw", uri=True)
+dst = sqlite3.connect(sys.argv[2])
+src.backup(dst)
+result = dst.execute("PRAGMA integrity_check").fetchone()[0]
+if result != "ok":
+    sys.exit("FAIL: integrity check: " + result)
+PY
+    cp "$STATE/allowed-emails.txt" "$ETC/env" "$work/"
+    install -d -m 755 "$OUT"
+    name="$OUT/ste-$(date -u +%Y%m%d-%H%M%S).tar.gz.gpg"
+    tar -C "$work" -czf - ste.sqlite allowed-emails.txt env |
+        gpg --batch --quiet --trust-model always --recipient-file "$KEY" --encrypt >"$name.part"
+    chmod 644 "$name.part"   # encrypted, so your normal user can copy it off
+    mv "$name.part" "$name"
+    find "$OUT" -name 'ste-*.tar.gz.gpg' -mtime +"$KEEP_DAYS" -delete
+    echo "backup: ok $name"
+}
+
+scrub() {
+    python3 -I - "$1" <<'PY'
+import sqlite3, sys
+from pathlib import Path
+db = sqlite3.connect(Path(sys.argv[1]).resolve().as_uri() + "?mode=rw", uri=True)
+with db:
+    for table in ("tokens", "codes", "pending", "admin_sessions"):
+        db.execute(f"DELETE FROM {table}")
+print("scrub: ok")
+PY
+}
+
+case "${1:-}" in
+    backup) backup ;;
+    scrub) scrub "${2:?give the database file}" ;;
+    *) echo "use: $0 backup | scrub DB_FILE" >&2; exit 2 ;;
+esac
