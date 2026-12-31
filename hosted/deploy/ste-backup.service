@@ -1,0 +1,6 @@
+[Unit]
+Description=Back up the ASD-STE100 server
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ste-backup backup
